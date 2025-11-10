@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPortal 2025 - 6М Класс</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #554FD8;
+            --secondary: #FF6584;
+            --accent: #00D4AA;
+            --dark: #1A1A2E;
+            --darker: #0F0F1B;
+            --light: #F5F7FF;
+            --gray: #8A8AA0;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(108, 99, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 101, 132, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 212, 170, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1.2rem 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a.active {
+            color: var(--primary);
+            background: rgba(108, 99, 255, 0.15);
+        }
+
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 1rem;
+            right: 1rem;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .search-container:focus-within {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .search-container input {
+            background: transparent;
+            border: none;
+            color: var(--light);
+            padding: 0.5rem;
+            width: 200px;
+            outline: none;
+        }
+
+        .search-container input::placeholder {
+            color: var(--gray);
+        }
+
+        .search-container button {
+            background: transparent;
+            border: none;
+            color: var(--light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-container button:hover {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--light);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            outline: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--light);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        main {
+            padding: 3rem 0;
+            min-height: calc(100vh - 180px);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .active {
+            display: block;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 2;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            padding: 1.5rem 1.5rem 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(108, 99, 255, 0.2);
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .card-body {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .event-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 101, 132, 0.2);
+            color: var(--secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+        }
+
+        th, td {
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        th {
+            background: rgba(108, 99, 255, 0.2);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .homework-item {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+        }
+
+        .homework-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .homework-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .homework-subject {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .homework-class {
+            display: inline-block;
+            background: rgba(0, 212, 170, 0.2);
+            color: var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+
+        .homework-due {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .admin-panel {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--card-border);
+            color: var(--light);
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.3);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn-danger {
+            background: linear-gradient(90deg, var(--secondary), #E04A6D);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 101, 132, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 101, 132, 0.4);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Специальные стили для формы регистрации с черным фоном */
+        .register-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #000000;
+            padding: 2.5rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid #333;
+            color: #ffffff;
+        }
+
+        .register-form .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .register-form label {
+            color: #ffffff;
+        }
+
+        .register-form input, 
+        .register-form select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #333;
+            color: #ffffff;
+        }
+
+        .register-form input:focus, 
+        .register-form select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.3);
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .login-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #000000;
+            padding: 2.5rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid #333;
+            color: #ffffff;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .login-form label {
+            color: #ffffff;
+        }
+
+        .login-form input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #333;
+            color: #ffffff;
+        }
+
+        .login-form input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.3);
+        }
+
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .welcome-logo {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.5rem;
+            color: var(--gray);
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        .welcome-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        footer {
+            background: rgba(15, 15, 27, 0.9);
+            border-top: 1px solid var(--card-border);
+            padding: 2.5rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            transform: translateX(150%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--accent);
+        }
+
+        .notification.error {
+            border-left: 4px solid var(--secondary);
+        }
+
+        .notification i {
+            font-size: 1.5rem;
+        }
+
+        .notification.success i {
+            color: var(--accent);
+        }
+
+        .notification.error i {
+            color: var(--secondary);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .search-container {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .search-container input {
+                width: 100%;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+            
+            .welcome-title {
+                font-size: 2.5rem;
+            }
+            
+            .welcome-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .welcome-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Приветственный экран -->
+    <section id="welcome" class="page active">
+        <div class="welcome-screen">
+            <div class="welcome-logo">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h1 class="welcome-title">EduPortal 2025 - 6М Класс</h1>
+            <p class="welcome-subtitle">Образовательная платформа для 6М класса с современным интерфейсом и расширенными возможностями</p>
+            <div class="welcome-buttons">
+                <button class="btn btn-primary" id="welcome-login-btn">Войти в систему</button>
+                <button class="btn btn-outline" id="welcome-register-btn">Зарегистрироваться</button>
+            </div>
+        </div>
+    </section>
+
+    <header style="display: none;">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EduPortal 2025 - 6М</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="home">Главная</a></li>
+                        <li><a href="#" class="nav-link" data-page="schedule">Расписание</a></li>
+                        <li><a href="#" class="nav-link" data-page="homework">Задания</a></li>
+                    </ul>
+                </nav>
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Поиск...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="auth-buttons">
+                    <div class="user-info" id="user-info" style="display: none;">
+                        <div class="user-avatar" id="user-avatar">U</div>
+                        <span id="user-name">Пользователь</span>
+                    </div>
+                    <button class="btn btn-outline" id="logout-btn" style="display: none;">Выйти</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="display: none;">
+        <!-- Главная страница -->
+        <section id="home" class="page">
+            <div class="hero">
+                <h1>Портал для 6М класса</h1>
+                <p>Единая платформа для учеников 6М класса и преподавателей с современным интерфейсом и расширенными возможностями</p>
+                <button class="btn btn-primary">Начать обучение <i class="fas fa-arrow-right"></i></button>
+            </div>
+            
+            <h2 class="section-title">Наши достижения</h2>
+            <div class="cards" id="achievements-container">
+                <!-- Достижения будут загружены через JS -->
+            </div>
+            
+            <h2 class="section-title">Ближайшие события</h2>
+            <div class="cards" id="events-container">
+                <!-- События будут загружены через JS -->
+            </div>
+        </section>
+
+        <!-- Страница расписания -->
+        <section id="schedule" class="page">
+            <h1 class="section-title">Расписание занятий - 6М класс</h1>
+            <table id="schedule-table">
+                <thead>
+                    <tr>
+                        <th>День недели</th>
+                        <th>Время</th>
+                        <th>Предмет</th>
+                        <th>Преподаватель</th>
+                        <th>Класс</th>
+                    </tr>
+                </thead>
+                <tbody id="schedule-body">
+                    <!-- Расписание будет загружено через JS -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Страница домашних заданий -->
+        <section id="homework" class="page">
+            <h1 class="section-title">Домашние задания - 6М класс</h1>
+            <div id="homework-container">
+                <!-- Домашние задания будут загружены через JS -->
+            </div>
+        </section>
+
+        <!-- Страница регистрации -->
+        <section id="register" class="page">
+            <div class="register-form">
+                <h2 class="form-title">Регистрация</h2>
+                <div class="form-group">
+                    <label for="reg-name">Полное имя</label>
+                    <input type="text" id="reg-name" placeholder="Введите ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Электронная почта</label>
+                    <input type="email" id="reg-email" placeholder="Введите ваш email">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Пароль</label>
+                    <input type="password" id="reg-password" placeholder="Создайте пароль">
+                </div>
+                <div class="form-group">
+                    <label for="reg-role">Роль</label>
+                    <select id="reg-role">
+                        <option value="student">Ученик</option>
+                        <option value="teacher">Преподаватель</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" id="register-btn" style="width: 100%;">Зарегистрироваться</button>
+                <p style="text-align: center; margin-top: 1.5rem; color: #ffffff;">
+                    Уже есть аккаунт? <a href="#" id="to-login" style="color: var(--primary);">Войти</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Форма входа -->
+        <section id="login" class="page">
+            <div class="login-form">
+                <h2 class="form-title">Вход в систему</h2>
+                <div class="form-group">
+                    <label for="login-email">Электронная почта</label>
+                    <input type="email" id="login-email" placeholder="Введите ваш email">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input type="password" id="login-password" placeholder="Введите ваш пароль">
+                </div>
+                <button class="btn btn-primary" id="login-submit" style="width: 100%;">Войти</button>
+                <p style="text-align: center; margin-top: 1.5rem; color: #ffffff;">
+                    Нет аккаунта? <a href="#" id="to-register" style="color: var(--primary);">Зарегистрироваться</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Админ-панель -->
+        <section id="admin" class="page">
+            <h1 class="section-title">Админ-панель - 6М класс</h1>
+            
+            <div class="admin-panel">
+                <div class="tabs">
+                    <div class="tab active" data-tab="achievements">Достижения</div>
+                    <div class="tab" data-tab="events">События</div>
+                    <div class="tab" data-tab="schedule">Расписание</div>
+                    <div class="tab" data-tab="homework">Задания</div>
+                </div>
+                
+                <!-- Управление достижениями -->
+                <div class="tab-content active" id="achievements-tab">
+                    <h2>Добавить новое достижение</h2>
+                    <div class="form-group">
+                        <label for="achievement-title">Название достижения</label>
+                        <input type="text" id="achievement-title" placeholder="Введите название">
+                    </div>
+                    <div class="form-group">
+                        <label for="achievement-description">Описание достижения</label>
+                        <textarea id="achievement-description" placeholder="Введите описание"></textarea>
+                    </div>
+                    <button class="btn btn-primary" id="add-achievement">Добавить достижение</button>
+                    
+                    <h2 style="margin-top: 2.5rem;">Существующие достижения</h2>
+                    <div id="admin-achievements-list">
+                        <!-- Список достижений для админа -->
+                    </div>
+                </div>
+                
+                <!-- Управление событиями -->
+                <div class="tab-content" id="events-tab">
+                    <h2>Добавить новое событие</h2>
+                    <div class="form-group">
+                        <label for="event-title">Название события</label>
+                        <input type="text" id="event-title" placeholder="Введите название">
+                    </div>
+                    <div class="form-group">
+                        <label for="event-description">Описание события</label>
+                        <textarea id="event-description" placeholder="Введите описание"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-date">Дата события</label>
+                        <input type="date" id="event-date">
+                    </div>
+                    <button class="btn btn-primary" id="add-event">Добавить событие</button>
+                    
+                    <h2 style="margin-top: 2.5rem;">Существующие события</h2>
+                    <div id="admin-events-list">
+                        <!-- Список событий для админа -->
+                    </div>
+                </div>
+                
+                <!-- Управление расписанием -->
+                <div class="tab-content" id="schedule-tab">
+                    <h2>Добавить элемент расписания</h2>
+                    <div class="form-group">
+                        <label for="schedule-day">День недели</label>
+                        <select id="schedule-day">
+                            <option value="Понедельник">Понедельник</option>
+                            <option value="Вторник">Вторник</option>
+                            <option value="Среда">Среда</option>
+                            <option value="Четверг">Четверг</option>
+                            <option value="Пятница">Пятница</option>
+                            <option value="Суббота">Суббота</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="schedule-time">Время</label>
+                        <input type="text" id="schedule-time" placeholder="Например: 9:00-10:30">
+                    </div>
+                    <div class="form-group">
+                        <label for="schedule-subject">Предмет</label>
+                        <select id="schedule-subject">
+                            <option value="Математика">Математика</option>
+                            <option value="Русский язык">Русский язык</option>
+                            <option value="Литература">Литература</option>
+                            <option value="История">История</option>
+                            <option value="География">География</option>
+                            <option value="Биология">Биология</option>
+                            <option value="Английский язык">Английский язык</option>
+                            <option value="Информатика">Информатика</option>
+                            <option value="Физическая культура">Физическая культура</option>
+                            <option value="ИЗО">ИЗО</option>
+                            <option value="Музыка">Музыка</option>
+                            <option value="Технология">Технология</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="schedule-teacher">Преподаватель</label>
+                        <input type="text" id="schedule-teacher" placeholder="Введите ФИО преподавателя">
+                    </div>
+                    <div class="form-group">
+                        <label for="schedule-room">Класс</label>
+                        <input type="text" id="schedule-room" placeholder="Введите номер аудитории">
+                    </div>
+                    <button class="btn btn-primary" id="add-schedule">Добавить в расписание</button>
+                    
+                    <h2 style="margin-top: 2.5rem;">Текущее расписание</h2>
+                    <div id="admin-schedule-list">
+                        <!-- Список расписания для админа -->
+                    </div>
+                </div>
+                
+                <!-- Управление домашними заданиями -->
+                <div class="tab-content" id="homework-tab">
+                    <h2>Добавить домашнее задание</h2>
+                    <div class="form-group">
+                        <label for="homework-subject">Предмет</label>
+                        <select id="homework-subject">
+                            <option value="Математика">Математика</option>
+                            <option value="Русский язык">Русский язык</option>
+                            <option value="Литература">Литература</option>
+                            <option value="История">История</option>
+                            <option value="География">География</option>
+                            <option value="Биология">Биология</option>
+                            <option value="Английский язык">Английский язык</option>
+                            <option value="Информатика">Информатика</option>
+                            <option value="Физическая культура">Физическая культура</option>
+                            <option value="ИЗО">ИЗО</option>
+                            <option value="Музыка">Музыка</option>
+                            <option value="Технология">Технология</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="homework-description">Описание задания</label>
+                        <textarea id="homework-description" placeholder="Введите описание задания"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="homework-due">Срок сдачи</label>
+                        <input type="date" id="homework-due">
+                    </div>
+                    <button class="btn btn-primary" id="add-homework">Добавить задание</button>
+                    
+                    <h2 style="margin-top: 2.5rem;">Текущие задания</h2>
+                    <div id="admin-homework-list">
+                        <!-- Список заданий для админа -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="display: none;">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">EduPortal 2025 - 6М</div>
+                <div class="footer-links">
+                    <a href="#">О нас</a>
+                    <a href="#">Контакты</a>
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Помощь</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 EduPortal. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <div id="notification-title">Успешно!</div>
+            <div id="notification-message">Операция выполнена успешно</div>
+        </div>
+    </div>
+
+    <script>
+        // База данных пользователей
+        let usersDB = {
+            users: [
+                { id: 1, name: "Администратор", email: "admin@eduportal.ru", password: "admin123", role: "admin" },
+                { id: 2, name: "Иван Петров", email: "student@eduportal.ru", password: "student123", role: "student", class: "6М" },
+                { id: 3, name: "Мария Сидорова", email: "teacher@eduportal.ru", password: "teacher123", role: "teacher" }
+            ]
+        };
+
+        // Данные для примера
+        let data = {
+            achievements: [
+                { id: 1, title: "Победа в олимпиаде по математике", description: "Ученики 6М класса заняли призовые места в городской олимпиаде по математике" },
+                { id: 2, title: "Успешная защита проектов", description: "Все ученики успешно защитили свои проекты по естествознанию" },
+                { id: 3, title: "Лучший класс месяца", description: "6М класс признан лучшим классом месяца по итогам успеваемости и активности" }
+            ],
+            events: [
+                { id: 1, title: "Родительское собрание", description: "Общешкольное родительское собрание для родителей 6М класса", date: "2025-04-15" },
+                { id: 2, title: "Экскурсия в музей", description: "Выездная экскурсия в исторический музей для 6М класса", date: "2025-04-20" },
+                { id: 3, title: "Школьная научная конференция", description: "Участие 6М класса в ежегодной школьной научной конференции", date: "2025-05-10" }
+            ],
+            schedule: [
+                { id: 1, day: "Понедельник", time: "9:00-9:45", subject: "Математика", teacher: "Иванова А.П.", room: "204" },
+                { id: 2, day: "Понедельник", time: "9:55-10:40", subject: "Русский язык", teacher: "Петрова С.И.", room: "305" },
+                { id: 3, day: "Понедельник", time: "10:50-11:35", subject: "Литература", teacher: "Сидорова М.В.", room: "305" },
+                { id: 4, day: "Понедельник", time: "11:45-12:30", subject: "История", teacher: "Кузнецов Д.А.", room: "210" },
+                { id: 5, day: "Вторник", time: "9:00-9:45", subject: "Английский язык", teacher: "Васильева Е.Н.", room: "415" },
+                { id: 6, day: "Вторник", time: "9:55-10:40", subject: "География", teacher: "Федоров П.С.", room: "312" },
+                { id: 7, day: "Вторник", time: "10:50-11:35", subject: "Биология", teacher: "Николаева О.В.", room: "318" },
+                { id: 8, day: "Вторник", time: "11:45-12:30", subject: "Физическая культура", teacher: "Семенов А.К.", room: "спортзал" },
+                { id: 9, day: "Среда", time: "9:00-9:45", subject: "Математика", teacher: "Иванова А.П.", room: "204" },
+                { id: 10, day: "Среда", time: "9:55-10:40", subject: "Русский язык", teacher: "Петрова С.И.", room: "305" },
+                { id: 11, day: "Среда", time: "10:50-11:35", subject: "Информатика", teacher: "Алексеев В.Г.", room: "404" },
+                { id: 12, day: "Среда", time: "11:45-12:30", subject: "ИЗО", teacher: "Морозова Т.П.", room: "215" },
+                { id: 13, day: "Четверг", time: "9:00-9:45", subject: "Английский язык", teacher: "Васильева Е.Н.", room: "415" },
+                { id: 14, day: "Четверг", time: "9:55-10:40", subject: "Литература", teacher: "Сидорова М.В.", room: "305" },
+                { id: 15, day: "Четверг", time: "10:50-11:35", subject: "История", teacher: "Кузнецов Д.А.", room: "210" },
+                { id: 16, day: "Четверг", time: "11:45-12:30", subject: "Технология", teacher: "Павлов И.Р.", room: "мастерская" },
+                { id: 17, day: "Пятница", time: "9:00-9:45", subject: "Математика", teacher: "Иванова А.П.", room: "204" },
+                { id: 18, day: "Пятница", time: "9:55-10:40", subject: "География", teacher: "Федоров П.С.", room: "312" },
+                { id: 19, day: "Пятница", time: "10:50-11:35", subject: "Музыка", teacher: "Григорьева Л.М.", room: "218" },
+                { id: 20, day: "Пятница", time: "11:45-12:30", subject: "Физическая культура", teacher: "Семенов А.К.", room: "спортзал" }
+            ],
+            homework: [
+                { id: 1, subject: "Математика", description: "Решить задачи №125-130 на странице 45 учебника", due: "2025-04-18", class: "6М" },
+                { id: 2, subject: "Русский язык", description: "Выполнить упражнение 245 на странице 78, повторить правила правописания", due: "2025-04-20", class: "6М" },
+                { id: 3, subject: "Литература", description: "Прочитать рассказ А.П. Чехова 'Хамелеон', подготовить пересказ", due: "2025-04-25", class: "6М" },
+                { id: 4, subject: "История", description: "Подготовить доклад на тему 'Древний Рим' (1-2 страницы)", due: "2025-04-22", class: "6М" },
+                { id: 5, subject: "География", description: "Составить контурную карту природных зон России", due: "2025-04-19", class: "6М" }
+            ]
+        };
+
+        // Текущий пользователь
+        let currentUser = null;
+
+        // Проверяем, есть ли данные в localStorage
+        if (localStorage.getItem('portalData2025')) {
+            data = JSON.parse(localStorage.getItem('portalData2025'));
+        } else {
+            // Сохраняем начальные данные в localStorage
+            localStorage.setItem('portalData2025', JSON.stringify(data));
+        }
+
+        // Проверяем, есть ли пользователи в localStorage
+        if (localStorage.getItem('usersDB')) {
+            usersDB = JSON.parse(localStorage.getItem('usersDB'));
+        } else {
+            // Сохраняем начальных пользователей в localStorage
+            localStorage.setItem('usersDB', JSON.stringify(usersDB));
+        }
+
+        // Проверяем, есть ли текущий пользователь в sessionStorage
+        if (sessionStorage.getItem('currentUser')) {
+            currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            showMainInterface();
+        }
+
+        // Функции для работы с навигацией
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                showPage(pageId);
+                
+                // Обновляем активную ссылку в навигации
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        function showPage(pageId) {
+            // Скрываем все страницы
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Показываем выбранную страницу
+            document.getElementById(pageId).classList.add('active');
+            
+            // Обновляем данные на странице
+            if (pageId === 'home') {
+                renderHomePage();
+            } else if (pageId === 'schedule') {
+                renderSchedulePage();
+            } else if (pageId === 'homework') {
+                renderHomeworkPage();
+            } else if (pageId === 'admin') {
+                renderAdminAchievements();
+                renderAdminEvents();
+                renderAdminSchedule();
+                renderAdminHomework();
+            }
+        }
+
+        // Функции для рендеринга страниц
+        function renderHomePage() {
+            // Рендерим достижения
+            const achievementsContainer = document.getElementById('achievements-container');
+            achievementsContainer.innerHTML = '';
+            
+            data.achievements.forEach(achievement => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3>${achievement.title}</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>${achievement.description}</p>
+                    </div>
+                `;
+                achievementsContainer.appendChild(card);
+            });
+            
+            // Рендерим события
+            const eventsContainer = document.getElementById('events-container');
+            eventsContainer.innerHTML = '';
+            
+            data.events.forEach(event => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>${event.title}</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="event-date">
+                            <i class="fas fa-clock"></i>
+                            ${formatDate(event.date)}
+                        </div>
+                        <p>${event.description}</p>
+                    </div>
+                `;
+                eventsContainer.appendChild(card);
+            });
+        }
+
+        function renderSchedulePage() {
+            const scheduleBody = document.getElementById('schedule-body');
+            scheduleBody.innerHTML = '';
+            
+            data.schedule.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.day}</td>
+                    <td>${item.time}</td>
+                    <td>${item.subject}</td>
+                    <td>${item.teacher}</td>
+                    <td>${item.room}</td>
+                `;
+                scheduleBody.appendChild(row);
+            });
+        }
+
+        function renderHomeworkPage() {
+            const homeworkContainer = document.getElementById('homework-container');
+            homeworkContainer.innerHTML = '';
+            
+            data.homework.forEach(item => {
+                const homeworkItem = document.createElement('div');
+                homeworkItem.className = 'homework-item';
+                homeworkItem.innerHTML = `
+                    <div class="homework-header">
+                        <div>
+                            <span class="homework-subject">${item.subject}</span>
+                            <span class="homework-class">${item.class}</span>
+                        </div>
+                        <div class="homework-due">
+                            <i class="fas fa-hourglass-end"></i>
+                            Сдать до: ${formatDate(item.due)}
+                        </div>
+                    </div>
+                    <div class="homework-description">
+                        ${item.description}
+                    </div>
+                `;
+                homeworkContainer.appendChild(homeworkItem);
+            });
+        }
+
+        // Функции для админ-панели
+        document.getElementById('search-btn').addEventListener('click', function() {
+            const searchText = document.getElementById('search-input').value.toLowerCase();
+            if (searchText === 'admin' && currentUser && currentUser.role === 'admin') {
+                showPage('admin');
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                showNotification('Успешный вход', 'Вы вошли в админ-панель', 'success');
+            } else if (searchText) {
+                // Обычный поиск
+                showNotification('Результаты поиска', `По запросу "${searchText}" найдено несколько результатов`, 'success');
+            }
+        });
+
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('search-btn').click();
+            }
+        });
+
+        // Управление вкладками в админ-панели
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Убираем активный класс у всех вкладок
+                document.querySelectorAll('.tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Добавляем активный класс к текущей вкладке
+                this.classList.add('active');
+                
+                // Скрываем все содержимое вкладок
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Показываем содержимое текущей вкладки
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        // Функции для добавления данных
+        document.getElementById('add-achievement').addEventListener('click', function() {
+            const title = document.getElementById('achievement-title').value;
+            const description = document.getElementById('achievement-description').value;
+            
+            if (title && description) {
+                const newId = data.achievements.length > 0 ? Math.max(...data.achievements.map(a => a.id)) + 1 : 1;
+                data.achievements.push({
+                    id: newId,
+                    title: title,
+                    description: description
+                });
+                
+                saveData();
+                renderAdminAchievements();
+                document.getElementById('achievement-title').value = '';
+                document.getElementById('achievement-description').value = '';
+                showNotification('Успех', 'Достижение успешно добавлено', 'success');
+            } else {
+                showNotification('Ошибка', 'Заполните все поля', 'error');
+            }
+        });
+
+        document.getElementById('add-event').addEventListener('click', function() {
+            const title = document.getElementById('event-title').value;
+            const description = document.getElementById('event-description').value;
+            const date = document.getElementById('event-date').value;
+            
+            if (title && description && date) {
+                const newId = data.events.length > 0 ? Math.max(...data.events.map(e => e.id)) + 1 : 1;
+                data.events.push({
+                    id: newId,
+                    title: title,
+                    description: description,
+                    date: date
+                });
+                
+                saveData();
+                renderAdminEvents();
+                document.getElementById('event-title').value = '';
+                document.getElementById('event-description').value = '';
+                document.getElementById('event-date').value = '';
+                showNotification('Успех', 'Событие успешно добавлено', 'success');
+            } else {
+                showNotification('Ошибка', 'Заполните все поля', 'error');
+            }
+        });
+
+        document.getElementById('add-schedule').addEventListener('click', function() {
+            const day = document.getElementById('schedule-day').value;
+            const time = document.getElementById('schedule-time').value;
+            const subject = document.getElementById('schedule-subject').value;
+            const teacher = document.getElementById('schedule-teacher').value;
+            const room = document.getElementById('schedule-room').value;
+            
+            if (day && time && subject && teacher && room) {
+                const newId = data.schedule.length > 0 ? Math.max(...data.schedule.map(s => s.id)) + 1 : 1;
+                data.schedule.push({
+                    id: newId,
+                    day: day,
+                    time: time,
+                    subject: subject,
+                    teacher: teacher,
+                    room: room
+                });
+                
+                saveData();
+                renderAdminSchedule();
+                document.getElementById('schedule-time').value = '';
+                document.getElementById('schedule-teacher').value = '';
+                document.getElementById('schedule-room').value = '';
+                showNotification('Успех', 'Элемент расписания успешно добавлен', 'success');
+            } else {
+                showNotification('Ошибка', 'Заполните все поля', 'error');
+            }
+        });
+
+        document.getElementById('add-homework').addEventListener('click', function() {
+            const subject = document.getElementById('homework-subject').value;
+            const description = document.getElementById('homework-description').value;
+            const due = document.getElementById('homework-due').value;
+            
+            if (subject && description && due) {
+                const newId = data.homework.length > 0 ? Math.max(...data.homework.map(h => h.id)) + 1 : 1;
+                data.homework.push({
+                    id: newId,
+                    subject: subject,
+                    description: description,
+                    due: due,
+                    class: "6М"
+                });
+                
+                saveData();
+                renderAdminHomework();
+                document.getElementById('homework-description').value = '';
+                document.getElementById('homework-due').value = '';
+                showNotification('Успех', 'Задание успешно добавлено', 'success');
+            } else {
+                showNotification('Ошибка', 'Заполните все поля', 'error');
+            }
+        });
+
+        // Функции для рендеринга данных в админ-панели
+        function renderAdminAchievements() {
+            const container = document.getElementById('admin-achievements-list');
+            container.innerHTML = '';
+            
+            if (data.achievements.length === 0) {
+                container.innerHTML = '<p style="color: var(--gray); text-align: center; padding: 2rem;">Достижений пока нет</p>';
+                return;
+            }
+            
+            data.achievements.forEach(achievement => {
+                const item = document.createElement('div');
+                item.className = 'homework-item';
+                item.innerHTML = `
+                    <h3>${achievement.title}</h3>
+                    <p>${achievement.description}</p>
+                    <button class="btn btn-danger" data-id="${achievement.id}" data-type="achievement">Удалить</button>
+                `;
+                container.appendChild(item);
+            });
+            
+            // Добавляем обработчики для кнопок удаления
+            document.querySelectorAll('[data-type="achievement"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    data.achievements = data.achievements.filter(a => a.id !== id);
+                    saveData();
+                    renderAdminAchievements();
+                    showNotification('Успех', 'Достижение удалено', 'success');
+                });
+            });
+        }
+
+        function renderAdminEvents() {
+            const container = document.getElementById('admin-events-list');
+            container.innerHTML = '';
+            
+            if (data.events.length === 0) {
+                container.innerHTML = '<p style="color: var(--gray); text-align: center; padding: 2rem;">Событий пока нет</p>';
+                return;
+            }
+            
+            data.events.forEach(event => {
+                const item = document.createElement('div');
+                item.className = 'homework-item';
+                item.innerHTML = `
+                    <h3>${event.title}</h3>
+                    <p>${event.description}</p>
+                    <p><strong>Дата:</strong> ${formatDate(event.date)}</p>
+                    <button class="btn btn-danger" data-id="${event.id}" data-type="event">Удалить</button>
+                `;
+                container.appendChild(item);
+            });
+            
+            // Добавляем обработчики для кнопок удаления
+            document.querySelectorAll('[data-type="event"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    data.events = data.events.filter(e => e.id !== id);
+                    saveData();
+                    renderAdminEvents();
+                    showNotification('Успех', 'Событие удалено', 'success');
+                });
+            });
+        }
+
+        function renderAdminSchedule() {
+            const container = document.getElementById('admin-schedule-list');
+            container.innerHTML = '';
+            
+            if (data.schedule.length === 0) {
+                container.innerHTML = '<p style="color: var(--gray); text-align: center; padding: 2rem;">Расписание пусто</p>';
+                return;
+            }
+            
+            // Группируем расписание по дням недели
+            const days = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+            
+            days.forEach(day => {
+                const daySchedule = data.schedule.filter(item => item.day === day);
+                
+                if (daySchedule.length > 0) {
+                    const dayHeader = document.createElement('h3');
+                    dayHeader.textContent = day;
+                    dayHeader.style.marginTop = '1.5rem';
+                    container.appendChild(dayHeader);
+                    
+                    daySchedule.forEach(item => {
+                        const scheduleItem = document.createElement('div');
+                        scheduleItem.className = 'homework-item';
+                        scheduleItem.style.marginTop = '1rem';
+                        scheduleItem.innerHTML = `
+                            <p><strong>${item.time}</strong> - ${item.subject} (${item.teacher}) - ауд. ${item.room}</p>
+                            <button class="btn btn-danger" data-id="${item.id}" data-type="schedule">Удалить</button>
+                        `;
+                        container.appendChild(scheduleItem);
+                    });
+                }
+            });
+            
+            // Добавляем обработчики для кнопок удаления
+            document.querySelectorAll('[data-type="schedule"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    data.schedule = data.schedule.filter(s => s.id !== id);
+                    saveData();
+                    renderAdminSchedule();
+                    showNotification('Успех', 'Элемент расписания удален', 'success');
+                });
+            });
+        }
+
+        function renderAdminHomework() {
+            const container = document.getElementById('admin-homework-list');
+            container.innerHTML = '';
+            
+            if (data.homework.length === 0) {
+                container.innerHTML = '<p style="color: var(--gray); text-align: center; padding: 2rem;">Заданий пока нет</p>';
+                return;
+            }
+            
+            data.homework.forEach(item => {
+                const homeworkItem = document.createElement('div');
+                homeworkItem.className = 'homework-item';
+                homeworkItem.innerHTML = `
+                    <h3>${item.subject} <span class="homework-class">${item.class}</span></h3>
+                    <p>${item.description}</p>
+                    <p><strong>Срок сдачи:</strong> ${formatDate(item.due)}</p>
+                    <button class="btn btn-danger" data-id="${item.id}" data-type="homework">Удалить</button>
+                `;
+                container.appendChild(homeworkItem);
+            });
+            
+            // Добавляем обработчики для кнопок удаления
+            document.querySelectorAll('[data-type="homework"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    data.homework = data.homework.filter(h => h.id !== id);
+                    saveData();
+                    renderAdminHomework();
+                    showNotification('Успех', 'Задание удалено', 'success');
+                });
+            });
+        }
+
+        // Функции для работы с регистрацией и входом
+        document.getElementById('welcome-login-btn').addEventListener('click', function() {
+            showAuthInterface();
+            showPage('login');
+        });
+
+        document.getElementById('welcome-register-btn').addEventListener('click', function() {
+            showAuthInterface();
+            showPage('register');
+        });
+
+        document.getElementById('to-register').addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage('register');
+        });
+
+        document.getElementById('to-login').addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage('login');
+        });
+
+        document.getElementById('register-btn').addEventListener('click', function() {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const role = document.getElementById('reg-role').value;
+            
+            if (name && email && password) {
+                // Проверяем, нет ли уже пользователя с таким email
+                if (usersDB.users.find(user => user.email === email)) {
+                    showNotification('Ошибка', 'Пользователь с таким email уже существует', 'error');
+                    return;
+                }
+                
+                const newId = usersDB.users.length > 0 ? Math.max(...usersDB.users.map(u => u.id)) + 1 : 1;
+                const newUser = {
+                    id: newId,
+                    name: name,
+                    email: email,
+                    password: password,
+                    role: role
+                };
+                
+                // Если пользователь - ученик, добавляем класс 6М
+                if (role === 'student') {
+                    newUser.class = '6М';
+                }
+                
+                usersDB.users.push(newUser);
+                
+                saveUsersDB();
+                document.getElementById('reg-name').value = '';
+                document.getElementById('reg-email').value = '';
+                document.getElementById('reg-password').value = '';
+                showNotification('Успех', 'Регистрация прошла успешно', 'success');
+                
+                // После успешной регистрации автоматически переходим на страницу входа
+                setTimeout(() => {
+                    showPage('login');
+                }, 1500);
+            } else {
+                showNotification('Ошибка', 'Заполните все поля', 'error');
+            }
+        });
+
+        document.getElementById('login-submit').addEventListener('click', function() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            const user = usersDB.users.find(user => user.email === email && user.password === password);
+            
+            if (user) {
+                currentUser = user;
+                sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                document.getElementById('login-email').value = '';
+                document.getElementById('login-password').value = '';
+                showNotification('Успех', `Добро пожаловать, ${user.name}!`, 'success');
+                setTimeout(() => {
+                    showMainInterface();
+                }, 1500);
+            } else {
+                showNotification('Ошибка', 'Неверный email или пароль', 'error');
+            }
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            currentUser = null;
+            sessionStorage.removeItem('currentUser');
+            showNotification('Успех', 'Вы вышли из системы', 'success');
+            setTimeout(() => {
+                showWelcomeScreen();
+            }, 1500);
+        });
+
+        function showAuthInterface() {
+            document.getElementById('welcome').classList.remove('active');
+            document.querySelector('header').style.display = 'none';
+            document.querySelector('main').style.display = 'block';
+            document.querySelector('footer').style.display = 'none';
+        }
+
+        function showMainInterface() {
+            document.getElementById('welcome').classList.remove('active');
+            document.querySelector('header').style.display = 'block';
+            document.querySelector('main').style.display = 'block';
+            document.querySelector('footer').style.display = 'block';
+            
+            // Обновляем информацию о пользователе
+            document.getElementById('user-info').style.display = 'flex';
+            document.getElementById('user-name').textContent = currentUser.name;
+            document.getElementById('user-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            document.getElementById('logout-btn').style.display = 'inline-block';
+            
+            // Показываем главную страницу
+            showPage('home');
+            renderHomePage();
+        }
+
+        function showWelcomeScreen() {
+            document.getElementById('welcome').classList.add('active');
+            document.querySelector('header').style.display = 'none';
+            document.querySelector('main').style.display = 'none';
+            document.querySelector('footer').style.display = 'none';
+        }
+
+        // Вспомогательные функции
+        function formatDate(dateString) {
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('ru-RU', options);
+        }
+
+        function saveData() {
+            localStorage.setItem('portalData2025', JSON.stringify(data));
+            
+            // Обновляем данные на страницах, если они активны
+            if (document.getElementById('home').classList.contains('active')) {
+                renderHomePage();
+            } else if (document.getElementById('schedule').classList.contains('active')) {
+                renderSchedulePage();
+            } else if (document.getElementById('homework').classList.contains('active')) {
+                renderHomeworkPage();
+            }
+        }
+
+        function saveUsersDB() {
+            localStorage.setItem('usersDB', JSON.stringify(usersDB));
+        }
+
+        function showNotification(title, message, type) {
+            const notification = document.getElementById('notification');
+            const notificationTitle = document.getElementById('notification-title');
+            const notificationMessage = document.getElementById('notification-message');
+            const notificationIcon = notification.querySelector('i');
+            
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+            
+            notification.className = 'notification';
+            notification.classList.add(type);
+            
+            if (type === 'success') {
+                notificationIcon.className = 'fas fa-check-circle';
+            } else {
+                notificationIcon.className = 'fas fa-exclamation-circle';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Если пользователь уже вошел, показываем основной интерфейс
+            if (currentUser) {
+                showMainInterface();
+            }
+        });
+    </script>
+</body>
+</html>
